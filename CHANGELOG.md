@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.0
+
+### Changed
+
+- The functions run on Python 3.15 with lazy imports (PEP 810, `PYTHON_LAZY_IMPORTS=all`): a module loads when it is first used, so a cold start skips what the request does not need.
+
 ## v1.7.0
 
 ### Changed
