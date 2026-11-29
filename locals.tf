@@ -26,6 +26,12 @@ locals {
 
   reset = var.reset_delay_hours > 0
 
+  # Every function runs on one Python. Its imports are lazy (PEP 810): a
+  # module loads when first used, so a cold start skips the modules a
+  # request does not need.
+  python_runtime      = "python3.15"
+  python_lazy_imports = "all"
+
   # The version of this deployment: the newest entry of CHANGELOG.md
   # (## vX.Y.Z, then optionally " — " and a date or a title). After main is
   # deployed, CI tags and releases it on GitHub.
