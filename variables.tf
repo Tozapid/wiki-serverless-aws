@@ -59,7 +59,7 @@ variable "reset_delay_hours" {
 variable "access_logs_bucket" {
   type        = string
   default     = ""
-  description = "Bucket that the access logs of this site go to, such as the logs_bucket of an overview of the account (Tozapid/account-serverless-aws): the standard logs (v2) of the distribution under cloudfront/<name>/. Its policy has to let delivery.logs.amazonaws.com write there. Empty: no access logs."
+  description = "Bucket that the access logs of this site go to, such as the logs_bucket of an overview of the account (Tozapid/terraform-aws-account-serverless): the standard logs (v2) of the distribution under cloudfront/<name>/. Its policy has to let delivery.logs.amazonaws.com write there. Empty: no access logs."
 }
 
 variable "files_key_from" {
@@ -70,6 +70,6 @@ variable "files_key_from" {
 
 variable "releases_repository" {
   type        = string
-  default     = "Tozapid/wiki-serverless-aws"
+  default     = "Tozapid/terraform-aws-wiki-serverless"
   description = "GitHub repository (owner/name) whose releases the settings compare the version of the site with. Empty turns the check off."
 }

@@ -1,6 +1,6 @@
 # Production: the module on your own domain, invitations by mail, no public
-# sign-in and no reset. Pin the module to a release tag; a newer
-# release is a change of ref.
+# sign-in and no reset. Pin the module to a release; a newer
+# release is a change of version.
 terraform {
   required_version = ">= 1.10.0"
 
@@ -28,7 +28,8 @@ provider "aws" {
 }
 
 module "wiki" {
-  source = "git::https://github.com/Tozapid/wiki-serverless-aws.git?ref=v1.8.1"
+  source  = "Tozapid/wiki-serverless/aws"
+  version = "1.8.2"
 
   providers = {
     aws        = aws

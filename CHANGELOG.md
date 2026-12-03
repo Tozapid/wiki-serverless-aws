@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.8.2
+
+### Changed
+
+- The module is in the Terraform Registry as `Tozapid/wiki-serverless/aws`, and the repository is renamed to `terraform-aws-wiki-serverless`, the name the Registry takes. A site takes the module as `source = "Tozapid/wiki-serverless/aws"` with `version = "X.Y.Z"` instead of `git::…?ref=vX.Y.Z`; the old address of the repository still redirects, so a site on a git source keeps working.
+- `releases_repository` defaults to `Tozapid/terraform-aws-wiki-serverless`, and the link to the source on the page goes there.
+
 ## v1.8.1
 
 ### Fixed
