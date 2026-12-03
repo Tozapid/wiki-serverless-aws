@@ -119,8 +119,8 @@ function fakeApi(tiddlers) {
       case "GET /version":
         return [200, {
           version: "v1.3.0",
-          repository: "Tozapid/wiki-serverless-aws",
-          url: "https://github.com/Tozapid/wiki-serverless-aws/releases",
+          repository: "Tozapid/terraform-aws-wiki-serverless",
+          url: "https://github.com/Tozapid/terraform-aws-wiki-serverless/releases",
           latest: "v1.3.0",
           newer: [],
           checked_at: "2026-10-12T12:00:00Z",
@@ -492,7 +492,7 @@ test("the version tab says when this is the newest release", async (t) => {
   const { page } = wiki;
   await openSettings(page, "Version");
   await page.waitForSelector(".version-facts");
-  assert.equal(await text(page, ".version-facts"), "Versionv1.3.0RepositoryTozapid/wiki-serverless-aws");
+  assert.equal(await text(page, ".version-facts"), "Versionv1.3.0RepositoryTozapid/terraform-aws-wiki-serverless");
   assert.equal(await text(page, ".totp-status"), "up to date This is the newest release.");
   assert.equal(await page.$(".releases"), null);
   assert.doesNotMatch(await text(page, ".settings-body"), /null/, "no empty part shown as text");

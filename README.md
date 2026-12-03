@@ -91,11 +91,12 @@ Prices are approximate and change over time; check the AWS pricing pages for you
 
 ## Use the module
 
-The root of this repository is the module. It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z`; a wiki takes a newer version by a newer `ref`, and Settings → Version shows the version of the module and the releases after it.
+The root of this repository is the module, published in the Terraform Registry as [`Tozapid/wiki-serverless/aws`](https://registry.terraform.io/modules/Tozapid/wiki-serverless/aws). It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z` and that version (`X.Y.Z`) of the module in the Registry; a wiki takes a newer version by a newer `version`, and Settings → Version shows the version of the module and the releases after it.
 
 ```hcl
 module "wiki" {
-  source = "git::https://github.com/Tozapid/wiki-serverless-aws.git?ref=v1.8.1"
+  source  = "Tozapid/wiki-serverless/aws"
+  version = "1.8.2"
 
   providers = {
     aws        = aws
@@ -123,7 +124,7 @@ module "wiki" {
 | `reset_delay_hours` | `0` | The reset of the demo, that many hours after the first change (`6` there), with the example tiddlers of `seed/` |
 | `access_logs_bucket` | `""` | Bucket of the access logs (see [Access logs](#access-logs)) |
 | `files_key_from` | preview: its site | Stack whose CloudFront key signs the attachment cookies |
-| `releases_repository` | `Tozapid/wiki-serverless-aws` | The releases Settings → Version compares with |
+| `releases_repository` | `Tozapid/terraform-aws-wiki-serverless` | The releases Settings → Version compares with |
 
 Passwords have at least 12 characters with upper and lower case letters, a digit and a symbol. The zips of the functions are built at plan time in `.build/` of the root module, not of the module: a CI that carries what a plan makes to its apply leaves `.terraform/`, where a module fetched from git lives, behind.
 
@@ -187,7 +188,7 @@ Every entry of [`CHANGELOG.md`](CHANGELOG.md) starts with its version, optionall
 cd demo
 terraform init \
   -backend-config="bucket=<state bucket>" \
-  -backend-config="key=wiki-serverless-aws/terraform.tfstate" \
+  -backend-config="key=terraform-aws-wiki-serverless/terraform.tfstate" \
   -backend-config="region=eu-central-1"
 terraform apply
 ```
@@ -196,7 +197,7 @@ terraform apply
 
 Off by default. With `access_logs_bucket` set (the repository variable `ACCESS_LOGS_BUCKET` in CI), `access-logs.tf` turns on the standard logs (v2) of CloudFront: CloudWatch delivers a gzipped JSON line per request from `us-east-1` to `cloudfront/<name>/<yyyy>/<MM>/<dd>/` of that bucket, at no charge for the delivery to S3. A line holds the date and time, the address and country of the viewer, the method, path, status, bytes, time taken, referrer, user agent, cache result and host.
 
-The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL), conditioned on the account. [account-serverless-aws](https://github.com/Tozapid/account-serverless-aws) reads such a bucket and shows the traffic of each site.
+The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL), conditioned on the account. [terraform-aws-account-serverless](https://github.com/Tozapid/terraform-aws-account-serverless) reads such a bucket and shows the traffic of each site.
 
 ## Repository layout
 

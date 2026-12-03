@@ -4,7 +4,7 @@
   const t = I18n.t;
   const root = document.getElementById("root");
   // The open source project of this page, linked from the sign-in page.
-  const REPOSITORY = "https://github.com/Tozapid/wiki-serverless-aws";
+  const REPOSITORY = "https://github.com/Tozapid/terraform-aws-wiki-serverless";
   const DEFAULT_TYPE = "text/vnd.tiddlywiki";
   const TYPES = [
     [DEFAULT_TYPE, t("Вики-разметка")],

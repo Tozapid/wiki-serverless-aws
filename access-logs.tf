@@ -1,8 +1,8 @@
 # Access logs of the distribution (standard logging v2), when
 # access_logs_bucket is set: a JSON line per request, gzipped, under
 # cloudfront/<name>/<yyyy>/<MM>/<dd>/ of that bucket, which an overview of
-# the account (such as Tozapid/account-serverless-aws) can read. CloudWatch
-# delivers them from us-east-1, also to a bucket of another region, at no
+# the account (such as Tozapid/terraform-aws-account-serverless) can read.
+# CloudWatch delivers them from us-east-1, also to a bucket of another region, at no
 # charge; the bucket policy has to let delivery.logs.amazonaws.com write.
 resource "aws_cloudwatch_log_delivery_source" "access" {
   count = var.access_logs_bucket != "" ? 1 : 0

@@ -1,7 +1,8 @@
 /* Shared design ---------------------------------------------------------
-   The same block opens styles.css in Hide-My-Email, inventory-serverless-aws
-   and wiki-serverless-aws; change it in all three. Below it each project
-   styles its own page with these variables only. */
+   The same block opens styles.css in terraform-aws-hide-my-email,
+   terraform-aws-inventory-serverless and terraform-aws-wiki-serverless;
+   change it in all three. Below it each project styles its own page
+   with these variables only. */
 
 :root {
   color-scheme: light dark;
