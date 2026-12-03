@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.8.1
+
+### Fixed
+
+- The release of a version is the tag `v1.8.1`, as the entry of this changelog writes it; the latest releases before it went out as tags without the `v`, such as `1.8.0`, and stay so.
+
+### Security
+
+- The page tests in `tests/web` take `puppeteer-core` 25 and `jsdom` 31. `puppeteer-core` 23 brought `extract-zip` 2.0.1 (arbitrary file writes through symlink entries of an archive) and `basic-ftp` 5.3.1 (a crash of the directory listing); the newer one needs neither. Only the tests used them, never the site. Dependabot leaves `qrcode-generator` alone, as in inventory-serverless-aws: the page loads it from jsDelivr at the version and SRI hash pinned in `web/index.html`, so the two change together by hand.
+
 ## v1.8.0
 
 ### Changed

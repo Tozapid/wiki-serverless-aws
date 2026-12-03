@@ -28,7 +28,7 @@ provider "aws" {
 }
 
 module "wiki" {
-  source = "git::https://github.com/Tozapid/wiki-serverless-aws.git?ref=v1.8.0"
+  source = "git::https://github.com/Tozapid/wiki-serverless-aws.git?ref=v1.8.1"
 
   providers = {
     aws        = aws

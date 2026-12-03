@@ -444,7 +444,7 @@ test("the new password is typed twice", async (t) => {
   await again.type("new-Password-13");
   await clickText(page, ".settings-body button", "Change password");
   await until(async () => (await text(page, ".settings-body .error")) === "The new passwords do not match", "mismatch message");
-  await again.click({ clickCount: 3 });
+  await again.click({ count: 3 });
   await again.type("new-Password-12");
   await clickText(page, ".settings-body button", "Change password");
   await until(async () => (await text(page, ".toast")) === "Password changed", "changed message");
