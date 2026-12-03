@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- The release of a version is the tag `v1.8.1`, as the entry of this changelog writes it; the latest releases before it went out as tags without the `v`, such as `1.8.0`, and stay so. Settings → Version lists the releases of both kinds.
+- The release of a version is the tag `v1.8.1`, as the entry of this changelog writes it; the latest releases before it went out as tags without the `v`, such as `1.8.0`, and stay so.
 
 ## v1.8.0
 
